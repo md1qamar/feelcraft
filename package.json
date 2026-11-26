@@ -1,0 +1,37 @@
+{
+  "name": "feelcraft",
+  "version": "1.0.0",
+  "description": "Anti-AI-slop motion physics and micro-interaction craft skill for Antigravity, Cursor, Codex, and Claude Code — with a zero-dependency layout-thrashing & motion linter.",
+  "type": "module",
+  "bin": {
+    "feelcraft": "./skills/feelcraft/scripts/audit-motion.mjs"
+  },
+  "files": [
+    "skills",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "audit": "node skills/feelcraft/scripts/audit-motion.mjs .",
+    "test": "node --test test/audit-motion.test.mjs"
+  },
+  "keywords": [
+    "agent-skill",
+    "SKILL.md",
+    "antigravity",
+    "cursor",
+    "codex",
+    "claude-code",
+    "micro-interactions",
+    "motion-design",
+    "ui-physics",
+    "spring-animations",
+    "devtools"
+  ],
+  "author": "Open Source Community",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
