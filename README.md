@@ -83,6 +83,51 @@ npx feelcraft .
 
 ---
 
+## Motion examples
+
+### Tactile spring for a button
+
+
+The tactile preset uses stiffness 500, damping 34 and mass 0.7 for a quick press. With Motion for React installed, wrap the app in `MotionConfig` to honor the user's reduced-motion preference.
+
+```tsx
+import { MotionConfig, motion } from "motion/react";
+export function SaveButton() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <motion.button whileTap={{ scale: 0.97 }} transition={{ type: "spring", stiffness: 500, damping: 34, mass: 0.7 }}>
+        Save
+      </motion.button>
+    </MotionConfig>
+  );
+}
+```
+
+For cards and popovers, try the crisp preset (stiffness 380, damping 30, mass 0.9); for drawers, try sheet (340, 36, 1). See [physics tokens](./skills/feelcraft/references/physics-tokens.md) for all presets.
+
+### Avoid layout-thrashing transitions
+
+The audit flags `transition: all` as `motion/transition-all` and transitions on width as `motion/layout-thrash`. For a visual hover effect, a transform avoids changing layout; it can overlap neighbors, so use a different pattern when reflow is needed.
+
+```css
+/* Before: animating width triggers layout */
+.card { transition: width 200ms ease; }
+.card:hover { width: 110%; }
+```
+
+Instead, animate `transform` and remove the effect for users who request reduced motion:
+
+```css
+.card { transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+.card:hover { transform: scale(1.02); }
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}
+```
+
+---
+
 ## Example Prompts to Trigger FeelCraft
 
 - *"Audit our UI components with FeelCraft and fix any janky `transition-all` or layout-thrashing animations."*
